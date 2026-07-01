@@ -6,9 +6,28 @@
 
 ---
 
-## Purpose
+A Terraform atom that provisions a single AWS IAM group for organizing users, with a consistent [tf-label](https://github.com/PlatformStackPulse/tf-label) naming convention.
 
-Terraform atom: AWS IAM Group - creates a single IAM group
+## Features
+
+- Creates one `aws_iam_group` named from the tf-label `id` (e.g. `eg-test-thing`).
+- Configurable IAM group `path` (validated to start with `/`).
+- `enabled` toggle to create zero resources without removing the module from configuration.
+- Full tf-label context chaining (namespace, stage, name, attributes, tags, etc.).
+- Outputs the group `arn`, `id`, and `name` for wiring into policies and memberships.
+
+## Usage
+
+```hcl
+module "iam_group" {
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-iam-group-aws.git?ref=v1.0.0"
+
+  namespace = "eg"
+  stage     = "prod"
+  name      = "engineers"
+  path      = "/engineering/"
+}
+```
 
 ## Module Documentation
 
@@ -70,3 +89,20 @@ Terraform atom: AWS IAM Group - creates a single IAM group
 | <a name="output_group_id"></a> [group\_id](#output\_group\_id) | ID of the IAM group |
 | <a name="output_group_name"></a> [group\_name](#output\_group\_name) | Name of the IAM group |
 <!-- END_TF_DOCS -->
+
+## Tests
+
+Unit tests use Terraform's native test framework with a mock AWS provider (no real
+AWS calls, no credentials required). They assert on plan-known values only — the
+tf-label `id`, resource count, and input pass-throughs.
+
+```bash
+# Unit tests (mock provider, offline)
+terraform test -test-directory=tests/unit
+
+# Integration tests (require real AWS credentials)
+terraform test -test-directory=tests/integration
+
+# Or via the Makefile
+make test-unit
+```
