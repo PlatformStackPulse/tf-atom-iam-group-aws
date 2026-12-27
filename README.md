@@ -25,7 +25,7 @@ A Terraform atom that provisions a single AWS IAM group for organizing users, wi
 
 ```hcl
 module "iam_group" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-iam-group-aws.git?ref=v1.0.0"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-iam-group-aws.git?ref=v1.1.0"
 
   namespace = "eg"
   stage     = "prod"
